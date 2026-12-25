@@ -315,3 +315,72 @@ button, .primary-btn, .payment-btn, .success-btn {
             margin-left: 0;
         }
 }
+/* ===== Same header on Members, Donations, Expenses and Handover ===== */
+html:has(.page-header) {
+    scrollbar-gutter: stable;
+}
+
+body > .membership-container, body > .donations-container,
+body > .expenses-container, body > .container {
+    width: 100%;
+    max-width: 1450px !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    box-sizing: border-box;
+}
+
+.page-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 170px;
+    margin: 0 0 24px !important;
+    box-sizing: border-box;
+}
+    /* The title takes the free space, so all three buttons sit together */
+    .page-header > div:first-child {
+        flex: 1 1 300px;
+    }
+
+    .page-header h1 {
+        font-size: 28px !important;
+        line-height: 1.3 !important;
+        margin: 0 0 6px !important;
+    }
+
+    .page-header p {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+    }
+
+    .page-header .back-btn {
+        white-space: nowrap;
+        font-size: 15px !important;
+        line-height: 1.3 !important;
+        padding: 10px 16px !important;
+        border: 0 !important;
+    }
+
+    .page-header .sv-actions {
+        font-size: 15px;
+        line-height: 1.3;
+    }
+
+@media (max-width: 900px) {
+    body > .membership-container, body > .donations-container,
+    body > .expenses-container, body > .container {
+        padding: 12px !important;
+    }
+
+    .page-header {
+        min-height: 0;
+        padding: 20px 16px !important;
+    }
+
+        .page-header > div:first-child {
+            flex-basis: 100%;
+        }
+}

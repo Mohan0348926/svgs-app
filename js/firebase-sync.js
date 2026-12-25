@@ -3,9 +3,9 @@
     const DOMAIN = "@sanga.example";
     const ADMIN = "svgshoshalli@gmail.com";
     const SELECTED = "vinayaka_selected_financial_year";
-    // Remembered for this browser tab, so other pages open without "Loading..."
+    // Remembered on this device, so the app opens at once next time
     const SESSION = "svgs_session";
-    const session = () => JSON.parse(sessionStorage.getItem(SESSION) || "null");
+    const session = () => JSON.parse(localStorage.getItem(SESSION) || "null");
 
     firebase.initializeApp(window.firebaseConfig);
     const auth = firebase.auth();
@@ -26,7 +26,7 @@
     // "Team A" logs in as teama
     const teamEmail = name => name.toLowerCase().replace(/\s+/g, "") + DOMAIN;
 
-    let ready = false, access = {}, screen, chain = Promise.resolve();
+    let ready = false, fresh = false, access = {}, screen, chain = Promise.resolve();
     const isAdmin = () => auth.currentUser?.email === ADMIN;
     const allowed = () => isAdmin() || access.current === auth.currentUser?.email;
 
@@ -96,6 +96,13 @@
             if (method === "setItem" && !key.endsWith("_year_team") &&
                 this.getItem(key) === String(rest[0])) return;
 
+            // Saved data is shown first; wait for the latest before changing it
+            if (!fresh) {
+                alert("Still getting the latest data. Please try again.");
+                location.reload();
+                throw new Error("Not updated yet");
+            }
+
             if (!canWrite(key)) {
                 alert("Read only: you cannot make this change.");
                 location.reload();
@@ -141,7 +148,7 @@
     function logout() {
         return auth.signOut().then(() => {
             sessionStorage.removeItem("sync_sig");
-            sessionStorage.removeItem(SESSION);
+            localStorage.removeItem(SESSION);
             location.reload();
         });
     }
@@ -161,7 +168,7 @@
             openApp();
         } else {
             screen.style.opacity = "1";
-            screen.innerHTML = "<h2>Loading...</h2>";
+            screen.innerHTML = `${LOGO}<h2>${ORG}</h2>`;
         }
         await flush();
         const fail = e => {
@@ -176,7 +183,7 @@
 
         db.collection("access").onSnapshot(a => {
             access = Object.fromEntries(a.docs.map(d => [d.id, d.data().leader]));
-            sessionStorage.setItem(SESSION,
+            localStorage.setItem(SESSION,
                 JSON.stringify({ email: auth.currentUser.email, access }));
             if (listening) return;
             listening = true;
@@ -184,6 +191,7 @@
             db.collection("data").onSnapshot(s => {
                 if (s.metadata.hasPendingWrites || s.metadata.fromCache) return;
                 apply(s.docs);
+                fresh = true;
                 if (ready) return;
                 openApp();
 
@@ -226,7 +234,7 @@
 .sv-card button{border:0;background:#ff7a00;color:#111;font-weight:700;cursor:pointer;animation-delay:1s}
 .sv-welcome{position:fixed;inset:0;z-index:20000;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:18px;padding:20px;text-align:center;
-  background:radial-gradient(circle,#2a1503,#000 70%);animation:sv-fade .5s 2.7s forwards}
+  background:radial-gradient(circle,#2a1503,#000 70%);animation:sv-fade .3s .6s forwards}
 .sv-welcome .sv-logo{width:150px;height:150px;font-size:80px}
 .sv-welcome h1{font-size:clamp(28px,6vw,52px)}
 .sv-welcome p{font-size:clamp(17px,3vw,24px)}
@@ -244,7 +252,7 @@
         splash.className = "sv-welcome";
         splash.innerHTML = `${LOGO}<h1>${ORG}</h1><p>${SUB}</p>`;
         document.body.appendChild(splash);
-        setTimeout(() => { if (!done()) splash.remove(); }, 3200);
+        setTimeout(() => { if (!done()) splash.remove(); }, 900);
     }
 
     function showLogin() {
@@ -301,18 +309,19 @@
 
 
     // Sidebar on the dashboard; other pages have no sidebar, so use the header
-    function showLogout() {
+    function showLogout(email = auth.currentUser.email, canEdit = allowed()) {
+        document.querySelector(".sv-actions")?.remove();
         const sidebar = document.querySelector(".sidebar-menu");
         const holder = sidebar || document.querySelector(".page-header");
         if (!holder) return;
 
         const box = document.createElement("div");
+        box.className = "sv-actions";
         box.style.cssText = sidebar
             ? "display:flex;flex-direction:column;gap:7px;margin-top:18px;padding-top:14px;border-top:1px solid #2e2e35"
             : "display:flex;gap:10px;flex-wrap:wrap";
 
-        const name = auth.currentUser.email.split("@")[0] +
-            (allowed() ? "" : " (view only)");
+        const name = email.split("@")[0] + (canEdit ? "" : " (view only)");
 
         function item(icon, text, onClick) {
             const link = document.createElement("a");
@@ -371,14 +380,22 @@
         addStyles();
         screen = document.createElement("div");
         screen.style.cssText = "position:fixed;inset:0;z-index:10000;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px";
-        screen.innerHTML = "<h2>Loading...</h2>";
+        screen.innerHTML = `${LOGO}<h2>${ORG}</h2>`;
         // Already logged in: stay invisible (still blocks clicks for a moment)
         if (session()) screen.style.opacity = "0";
         document.body.appendChild(screen);
+        // The cover is in place, so the page can be shown (see the script in <head>)
+        document.documentElement.classList.remove("sv-wait");
+        // Show Change PIN and Logout at once, using the saved login
+        const saved = session();
+        if (saved) {
+            showLogout(saved.email,
+                saved.email === ADMIN || saved.access.current === saved.email);
+        }
         let started = false;
         auth.onAuthStateChanged(user => {
             if (!user) {
-                sessionStorage.removeItem(SESSION);
+                localStorage.removeItem(SESSION);
                 screen.style.opacity = "1";
                 return showLogin();
             }
