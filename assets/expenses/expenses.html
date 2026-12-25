@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expenses - 2027</title>
+
+    <link rel="stylesheet" href="expenses.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+
+    <div class="expenses-container">
+
+        <header class="page-header">
+            <div>
+                <h1>Expenses</h1>
+                <p>Sri Vidya Gnapathi Yuvakara Sanga, Hosahalli - 2027</p>
+            </div>
+
+            <a href="../index.html" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <!-- Summary Cards -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <span>Total Expenses</span>
+                <h2 id="totalExpenses">₹0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Transactions</span>
+                <h2 id="totalTransactions">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>Cash Expenses</span>
+                <h2 id="cashExpenses">₹0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>UPI Expenses</span>
+                <h2 id="upiExpenses">₹0</h2>
+            </div>
+
+        </section>
+
+        <!-- Add Expense -->
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Add Expense</h2>
+                    <p>Record organisation expenses</p>
+                </div>
+
+                <button type="button"
+                        id="exportExpensesBtn"
+                        class="export-btn">
+                    ↓ Export Excel
+                </button>
+            </div>
+
+            <form id="expenseForm">
+
+                <input type="hidden" id="editExpenseId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Expense Name *</label>
+                        <input type="text"
+                               id="expenseName"
+                               placeholder="Enter expense name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category (Optional)</label>
+                        <select id="expenseCategory">
+                            <option value="">Select Category</option>
+                            <option>Decoration</option>
+                            <option>Food</option>
+                            <option>Sound System</option>
+                            <option>Transport</option>
+                            <option>Lighting</option>
+                            <option>Materials</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Amount *</label>
+                        <input type="number"
+                               id="expenseAmount"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Enter amount"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expense Date *</label>
+                        <input type="date"
+                               id="expenseDate"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Mode *</label>
+                        <select id="expenseMode" required>
+                            <option value="">Select Payment Mode</option>
+                            <option>Cash</option>
+                            <option>UPI</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Paid To</label>
+                        <input type="text"
+                               id="paidTo"
+                               placeholder="Person or shop name">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea id="expenseDescription"
+                                  placeholder="Enter additional details"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Bill Attachment (Optional)</label>
+                        <input type="file"
+                               id="expenseBill"
+                               accept="image/*,.pdf">
+                        <small>Upload bill image or PDF.</small>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn"
+                            id="saveExpenseBtn">
+                        Save Expense
+                    </button>
+
+                    <button type="reset" class="secondary-btn"
+                            id="resetExpenseBtn">
+                        Clear
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Expense Records -->
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Expense Records</h2>
+                    <p>View and manage all organisation expenses</p>
+                </div>
+
+                <input type="text"
+                       id="searchExpense"
+                       placeholder="Search expenses...">
+            </div>
+
+            <div class="filter-row">
+
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                    <option>Decoration</option>
+                    <option>Food</option>
+                    <option>Sound System</option>
+                    <option>Transport</option>
+                    <option>Lighting</option>
+                    <option>Materials</option>
+                    <option>Other</option>
+                </select>
+
+                <select id="filterMode">
+                    <option value="">All Payment Modes</option>
+                    <option>Cash</option>
+                    <option>UPI</option>
+                    <option>Bank Transfer</option>
+                </select>
+
+                <input type="date" id="filterDate">
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Expense Name</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Payment Mode</th>
+                            <th>Paid To</th>
+                            <th>Bill</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expenseTableBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/firebase-sync.js"></script>
+    <script src="../../js/storage.js"></script>
+    <script src="../../js/team-banner.js"></script>
+    <script src="expenses.js"></script>
+
+</body>
+</html>

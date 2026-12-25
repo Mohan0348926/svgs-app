@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reset test data</title>
+
+<h3>Reset test data (admin only)</h3>
+<p>Keeps the 2027 teams, fee and responsible team. Deletes members, payments and all other data, online too.</p>
+<button id="reset" disabled>Reset data</button>
+<p id="status">Checking login...</p>
+
+<script>
+    const show = text => document.getElementById("status").textContent = text;
+    // Report files that did not load, and script errors
+    window.addEventListener("error", e => {
+        if (e.target.src) show("Could not load: " + e.target.src);
+        else if (e.message) show("Error: " + e.message);
+    }, true);
+</script>
+
+<script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+<script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+<script crossorigin="anonymous" src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script>
+    window.firebaseConfig = {
+        apiKey: "AIzaSyBRwf5Ggdv_yUHduLOqDaMd6irxOazeKJs",
+        authDomain: "svgs-accounts-fd06c.firebaseapp.com",
+        projectId: "svgs-accounts-fd06c",
+        storageBucket: "svgs-accounts-fd06c.firebasestorage.app",
+        messagingSenderId: "970567485534",
+        appId: "1:970567485534:web:3cca4bb80078c82e4b0ccf"
+    };</script>
+<!-- firebase-sync.js is left out on purpose, so it cannot restore data during the reset -->
+<script>
+    firebase.initializeApp(window.firebaseConfig);
+    const db = firebase.firestore();
+    const button = document.getElementById("reset");
+    const status = document.getElementById("status");
+
+    firebase.auth().onAuthStateChanged(user => {
+        const admin = user?.email === "admin@sanga.example";
+        button.disabled = !admin;
+        status.textContent = admin
+            ? "Logged in as admin."
+            : user
+                ? "Logged in as " + user.email + ". Log in as admin instead."
+                : "Not logged in here. Open the app from this same address, log in as admin, then reload this page.";
+    });
+
+    function downloadBackup(data, access) {
+        const read = snap => Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+        const blob = new Blob(
+            [JSON.stringify({ data: read(data), access: read(access) }, null, 2)],
+            { type: "application/json" }
+        );
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "backup-before-reset-" + Date.now() + ".json";
+        link.click();
+    }
+
+    button.onclick = async () => {
+        if (!confirm("Permanently delete all members, payments and other test data?")) return;
+        button.disabled = true;
+        status.textContent = "Resetting...";
+
+        try {
+            const data = await db.collection("data").get({ source: "server" });
+            const access = await db.collection("access").get({ source: "server" });
+            downloadBackup(data, access);
+
+            const batch = db.batch();
+
+            data.docs.forEach(doc => {
+                if (doc.id === "vinayaka_2027_year_team") return;
+
+                if (doc.id === "vinayaka_2027_membership") {
+                    const membership = JSON.parse(doc.data().value);
+                    membership.members = [];
+                    batch.set(doc.ref, { value: JSON.stringify(membership) });
+                } else {
+                    batch.delete(doc.ref);
+                }
+            });
+
+            access.docs
+                .filter(doc => Number(doc.id) > 2027)
+                .forEach(doc => batch.delete(doc.ref));
+
+            await batch.commit();
+
+            // Clear this browser's copy; the app downloads the clean data again
+            Object.keys(localStorage)
+                .filter(k => k.startsWith("vinayaka_") || k.startsWith("sync_"))
+                .forEach(k => localStorage.removeItem(k));
+            sessionStorage.removeItem("sync_sig");
+            localStorage.setItem("vinayaka_selected_financial_year", "2027");
+
+            status.textContent = "Done. Open the dashboard.";
+        } catch (error) {
+            status.textContent = "Reset failed: " + error.message;
+            button.disabled = false;
+        }
+    };
+</script>
+
+<div style="margin-top:20px">
+    <input type="password" id="pin" placeholder="Admin 6-digit PIN">
+    <button type="button" id="login">Log in as admin</button>
+</div>
+<script>
+    document.getElementById("login").onclick = () => {
+        const pin = document.getElementById("pin").value;
+        firebase.auth()
+            .signInWithEmailAndPassword("admin@sanga.example", pin)
+            .catch(error => alert("Login failed: " + error.message));
+    };
+</script>
+</html>

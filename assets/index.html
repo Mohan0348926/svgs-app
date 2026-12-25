@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sri Vidya Gnapathi Yuvakara Sanga, Hosahalli</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">ॐ</div>
+                <div>
+                    <h2>Sri Vidya Gnapathi</h2>
+                    <span>Yuvakara Sanga, Hosahalli</span>
+                </div>
+            </div>
+
+            <div class="menu-title">MAIN MENU</div>
+
+            <nav class="sidebar-menu">
+
+                <a href="#" class="menu-item active">
+                    <span>▦</span> Dashboard
+                </a>
+
+
+
+                <a href="../membership/membership.html" class="menu-item">
+                    <span>♙</span> Members
+                </a>
+
+
+
+                <a href="../handover/handover.html" class="menu-item">
+                    <span>⇄</span> Yearly Handover
+                </a>
+
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>Sri Vidya Gnapathi Yuvakara Sanga</span>
+                <small>Financial Management System</small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-header">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome to your financial management system</p>
+                </div>
+
+                <div class="header-right">
+
+                    <label for="financialYear">Financial Year</label>
+
+                    <select id="financialYear"></select>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard -->
+            <section class="dashboard-content">
+
+                <div class="welcome-section">
+                    <div>
+                        <h1>Financial Overview</h1>
+                        <p>Track your organisation's yearly financial activities.</p>
+                    </div>
+
+                    <span class="year-badge" id="yearBadge"></span>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+
+
+                    <div class="summary-card membership-summary-card">
+
+                        <div class="card-heading">
+                            <span>2026 Shared Amount Collection</span>
+                            <div class="card-icon orange">₹</div>
+                        </div>
+
+                        <div class="membership-dashboard-grid">
+
+                            <div>
+                                <span>Total Members</span>
+                                <h3 id="dashboardPendingMembers">0</h3>
+                            </div>
+
+                            <div>
+                                <span>Total Payable</span>
+                                <h3 id="dashboardPendingPayable">₹0.00</h3>
+                            </div>
+
+                            <div>
+                                <span>Collected</span>
+                                <h3 class="membership-collected"
+                                    id="dashboardCollectedTotal">
+                                    ₹0.00
+                                </h3>
+                            </div>
+
+                            <div>
+                                <span>Remaining</span>
+                                <h3 class="membership-remaining"
+                                    id="dashboardPendingTotal">
+                                    ₹0.00
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="membership-progress">
+                            <div id="dashboardPendingProgress"></div>
+                        </div>
+
+                        <p id="dashboardPendingPercentage">0% collected</p>
+
+                    </div>
+
+
+
+
+                    <a href="../membership/membership.html"
+                       class="summary-card membership-summary-card dashboard-link-card">
+
+                        <div class="card-heading">
+                            <span>Membership Collection</span>
+                            <div class="card-icon blue">♙</div>
+                        </div>
+
+                        <div class="membership-dashboard-grid">
+
+                            <div>
+                                <span>Total Members</span>
+                                <h3 id="dashboardMembershipMembers">30</h3>
+                            </div>
+
+                            <div>
+                                <span>Total Payable</span>
+                                <h3 id="dashboardMembershipPayable">₹60,000.00</h3>
+                            </div>
+
+                            <div>
+                                <span>Collected</span>
+                                <h3 class="membership-collected"
+                                    id="dashboardMembershipCollected">
+                                    ₹0.00
+                                </h3>
+                            </div>
+
+                            <div>
+                                <span>Remaining</span>
+                                <h3 class="membership-remaining"
+                                    id="dashboardMembershipRemaining">
+                                    ₹60,000.00
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="membership-progress">
+                            <div id="dashboardMembershipProgress"></div>
+                        </div>
+
+                        <p id="dashboardMembershipPercentage">0% collected</p>
+
+                    </a>
+
+
+
+                    <a href="donations/donations.html"
+                       class="summary-card donation-summary-card">
+
+                        <div class="card-heading">
+                            <span>Total Donations</span>
+                            <div class="card-icon green">♥</div>
+                        </div>
+
+                        <h2 id="dashboardTotalDonations">₹ 0.00</h2>
+                        <p>Donations received</p>
+
+                    </a>
+
+
+                    <a href="expenses/expenses.html"
+                       class="dashboard-card-link">
+
+                        <div class="summary-card">
+
+                            <div class="card-heading">
+                                <span>Total Expenses</span>
+                                <div class="card-icon red">↗</div>
+                            </div>
+
+                            <h2 id="dashboardTotalExpenses">₹ 0.00</h2>
+
+                            <p>Festival expenditure</p>
+
+                            <div class="membership-progress">
+                                <div id="dashboardExpenseProgress"></div>
+                            </div>
+
+                            <p id="dashboardExpensePercentage">0% spent</p>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <!-- Financial Overview -->
+                <div class="content-grid">
+
+                    <div class="content-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h3>Financial Summary</h3>
+                                <p>Current year's financial position</p>
+                            </div>
+                        </div>
+
+                        <div class="financial-list">
+
+                            <div>
+                                <span>Membership Collection</span>
+                                <strong class="income" id="summaryMembership">
+                                    ₹ 0.00
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Donations</span>
+                                <strong class="income" id="summaryDonations">
+                                    ₹ 0.00
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Previous Year Collections</span>
+                                <strong class="income" id="summaryPreviousCollections">
+                                    ₹ 0.00
+                                </strong>
+                            </div>
+
+                            <div class="balance-row">
+                                <span>Total Money Received</span>
+                                <strong id="summaryTotalReceived">
+                                    ₹ 0.00
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Total Expenses</span>
+                                <strong class="expense" id="summaryTotalExpenses">
+                                    ₹ 0.00
+                                </strong>
+                            </div>
+
+                            <div class="balance-row">
+                                <span>Available Balance</span>
+                                <strong id="summaryAvailableBalance">
+                                    ₹ 0.00
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Previous Year Pending Collections -->
+
+                <div class="content-card transaction-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Previous Year Pending Collections</h3>
+                            <p>Separate member-wise outstanding collections</p>
+                        </div>
+
+                        <div>
+                            <input type="file"
+                                   id="pendingExcelFile"
+                                   accept=".xlsx,.xls"
+                                   hidden>
+
+                            <button class="primary-btn"
+                                    onclick="document.getElementById('pendingExcelFile').click()">
+                                + Import Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="importMessage"></div>
+
+                    <!-- Overall Summary -->
+                    <div class="financial-list">
+                        <div>
+                            <span>Total Members</span>
+                            <strong id="pendingMemberCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Principal</span>
+                            <strong id="pendingPrincipal">₹ 0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Interest</span>
+                            <strong id="pendingInterest">₹ 0.00</strong>
+                        </div>
+
+                        <div class="balance-row">
+                            <span>Total Pending Amount</span>
+                            <strong id="pendingTotal">₹ 0.00</strong>
+                        </div>
+                    </div>
+
+                    <!-- Big Amount -->
+                    <div class="collection-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h3>Big Amount Collections</h3>
+                                <p>15 members · Individual outstanding records</p>
+                            </div>
+
+                            <h3 class="amount-big" id="bigAmountTotal">
+                                ₹ 0.00
+                            </h3>
+                        </div>
+
+                        <div class="modern-table-wrapper">
+
+                            <table class="modern-table">
+
+
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Member Name</th>
+                                        <th>Principal</th>
+                                        <th>Interest</th>
+                                        <th>Total Payable</th>
+                                        <th>Collected</th>
+                                        <th>Remaining</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+
+                                <tbody id="bigAmountTableBody">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Village Amount -->
+                    <div class="collection-card">
+
+                        <div class="section-heading">
+                            <div>
+                                <h3>Village Amount Collections</h3>
+                                <p>10 members · Individual outstanding records</p>
+                            </div>
+
+                            <h3 class="amount-village" id="villageAmountTotal">
+                                ₹ 0.00
+                            </h3>
+                        </div>
+
+                        <div class="modern-table-wrapper">
+
+                            <table class="modern-table">
+
+
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Member Name</th>
+                                        <th>Principal</th>
+                                        <th>Interest</th>
+                                        <th>Total Payable</th>
+                                        <th>Collected</th>
+                                        <th>Remaining</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+
+                                <tbody id="villageAmountTableBody">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADD PAYMENT MODAL HERE -->
+
+                    <div id="paymentModal" class="payment-modal" hidden>
+
+                        <div class="payment-modal-content">
+
+                            <div class="payment-modal-header">
+                                <div>
+                                    <h3>Record Member Payment</h3>
+                                    <p id="paymentMemberName">Member Name</p>
+                                </div>
+
+                                <button type="button"
+                                        id="closePaymentModal"
+                                        class="modal-close">
+                                    ×
+                                </button>
+                            </div>
+
+                            <form id="paymentForm">
+
+                                <input type="hidden" id="paymentMemberId">
+
+                                <div class="payment-summary">
+                                    <div>
+                                        <span>Total Payable</span>
+                                        <strong id="paymentTotal">₹0.00</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Already Collected</span>
+                                        <strong id="paymentCollected">₹0.00</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Remaining</span>
+                                        <strong id="paymentRemaining">₹0.00</strong>
+                                    </div>
+                                </div>
+
+                                <div class="payment-field">
+                                    <label for="paymentDate">Payment Date</label>
+                                    <input type="date" id="paymentDate" required>
+                                </div>
+
+                                <div class="payment-field">
+                                    <label for="paymentAmount">Amount Received (₹)</label>
+                                    <input type="number"
+                                           id="paymentAmount"
+                                           min="0.01"
+                                           step="0.01"
+                                           placeholder="Enter payment amount"
+                                           required>
+                                </div>
+
+
+                                <div class="payment-field">
+                                    <label for="paymentMode">Payment Mode</label>
+
+                                    <select id="paymentMode" required>
+                                        <option value="Cash">Cash</option>
+                                        <option value="UPI">UPI</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="payment-field">
+                                    <label for="paymentNote">Remarks (Optional)</label>
+                                    <textarea id="paymentNote"
+                                              rows="3"
+                                              placeholder="Enter payment remarks"></textarea>
+                                </div>
+
+                                <div class="payment-actions">
+
+                                    <button type="button"
+                                            id="cancelPayment"
+                                            class="secondary-btn">
+                                        Cancel
+                                    </button>
+
+                                    <button type="submit"
+                                            class="primary-btn">
+                                        Save Payment
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <!-- END PAYMENT MODAL -->
+                    <!-- PAYMENT HISTORY MODAL -->
+
+                    <div id="historyModal" class="payment-modal" hidden>
+
+                        <div class="payment-modal-content">
+
+                            <div class="payment-modal-header">
+                                <div>
+                                    <h3>Payment History</h3>
+                                    <p id="historyMemberName">Member Name</p>
+                                </div>
+
+                                <button type="button"
+                                        id="closeHistoryModal"
+                                        class="modal-close">
+                                    ×
+                                </button>
+                            </div>
+
+                            <!-- Payment Summary -->
+                            <div class="payment-summary">
+
+                                <div>
+                                    <span>Total Payable</span>
+                                    <strong id="historyTotal">₹0.00</strong>
+                                </div>
+
+                                <div>
+                                    <span>Total Collected</span>
+                                    <strong id="historyCollected">₹0.00</strong>
+                                </div>
+
+                                <div>
+                                    <span>Remaining</span>
+                                    <strong id="historyRemaining">₹0.00</strong>
+                                </div>
+
+                            </div>
+
+                            <!-- Payment Records -->
+                            <div class="section-heading">
+                                <h3>Transaction Details</h3>
+                                <span>
+                                    Payments: <strong id="historyPaymentCount">0</strong>
+                                </span>
+                            </div>
+
+                            <div class="modern-table-wrapper">
+
+                                <table class="modern-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Payment Date</th>
+                                            <th>Amount Received</th>
+                                            <th>Payment Mode</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="historyTableBody">
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- END PAYMENT HISTORY MODAL -->
+
+
+                </div>
+                <!-- End Previous Year Pending Collections -->
+
+            </section>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/firebase-sync.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/team-banner.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+
+
+</html>

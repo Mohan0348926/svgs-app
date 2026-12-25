@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donations - 2027</title>
+
+    <link rel="stylesheet" href="donations.css">
+    <link rel="stylesheet" href="../../css/theme.css">
+</head>
+<body>
+
+    <div class="donations-container">
+
+        <!-- Page Header -->
+        <header class="page-header">
+            <div>
+                <h1>Donations</h1>
+                <p>Sri Vidya Gnapathi Yuvakara Sanga, Hosahalli - 2027</p>
+            </div>
+
+            <a href="../index.html" class="back-btn">
+                ← Back to Dashboard
+            </a>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <span>Total Donations</span>
+                <h2 id="totalDonations">₹0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Donors</span>
+                <h2 id="totalDonors">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>Cash Donations</span>
+                <h2 id="cashDonations">₹0</h2>
+            </div>
+
+            <div class="summary-card">
+                <span>UPI / Bank Donations</span>
+                <h2 id="digitalDonations">₹0</h2>
+            </div>
+
+        </section>
+
+        <!-- Donation Records -->
+        <section class="content-card">
+
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Donation Records</h2>
+                    <p>Manage all organisation donations</p>
+                </div>
+
+                <button type="button" id="addDonationBtn" class="primary-btn">
+                    + Add Donation
+                </button>
+
+                <button type="button"
+                        id="exportDonationsBtn"
+                        class="export-btn">
+                    ↓ Export Excel
+                </button>
+
+            </div>
+
+
+            <!-- Donation Search and Filters -->
+
+            <div class="donation-filters">
+
+                <input type="text"
+                       id="searchDonor"
+                       placeholder="Search donor name...">
+
+                <select id="filterPaymentMode">
+                    <option value="">All Payment Modes</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+
+                <input type="text"
+                       id="filterPurpose"
+                       placeholder="Search donation purpose...">
+
+                <input type="date"
+                       id="filterDonationDate">
+
+                <button type="button"
+                        id="clearDonationFilters">
+                    Clear Filters
+                </button>
+
+            </div>
+
+
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donor Name</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Payment Mode</th>
+                            <th>Donation Purpose</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="donationTableBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- Add Donation Modal -->
+
+    <div class="modal" id="donationModal" hidden>
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="donationModalTitle">Add Donation</h2>
+                    <p>Enter donation details</p>
+                </div>
+
+                <button type="button"
+                        class="close-btn"
+                        id="closeDonationModal">
+                    ×
+                </button>
+            </div>
+
+            <form id="donationForm">
+
+                <input type="hidden" id="donationId">
+
+                <label for="donorName">Donor Name</label>
+                <input type="text"
+                       id="donorName"
+                       placeholder="Enter donor name"
+                       required>
+
+                <label for="donationAmount">Donation Amount</label>
+                <input type="number"
+                       id="donationAmount"
+                       min="1"
+                       step="0.01"
+                       placeholder="Enter amount"
+                       required>
+
+                <label for="donationDate">Donation Date</label>
+                <input type="date"
+                       id="donationDate"
+                       required>
+
+                <label for="donationMode">Payment Mode</label>
+                <select id="donationMode" required>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                </select>
+
+                <label for="donationPurpose">Donation Purpose</label>
+                <input type="text"
+                       id="donationPurpose"
+                       placeholder="Example: Decoration, Annadanam"
+                       required>
+
+                <label for="donationRemarks">Remarks</label>
+                <textarea id="donationRemarks"
+                          placeholder="Optional remarks"></textarea>
+
+                <button type="submit" class="primary-btn">
+                    Save Donation
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/firebase-sync.js"></script>
+    <script src="../../js/storage.js"></script>
+    <script src="../../js/team-banner.js"></script>
+    <script src="donations.js"></script>
+
+</body>
+</html>

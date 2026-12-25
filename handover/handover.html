@@ -1,0 +1,375 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yearly Settlement & Handover</title>
+    <link rel="stylesheet" href="handover.css">
+    <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <div>
+                <h1>Yearly Settlement & Handover</h1>
+                <p id="handoverDescription">
+                    Sri Vidya Gnapathi Yuvakara Sanga, Hosahalli
+                </p>
+            </div>
+            <a href="../assets/index.html" class="back-btn">Dashboard</a>
+        </header>
+
+        <!-- STEP 1 -->
+        <section class="summary-grid">
+            <div class="summary-card">
+                <span>Membership Collection</span>
+                <h2 id="membershipTotal">₹0.00</h2>
+            </div>
+            <div class="summary-card">
+                <span>Previous Pending Collection</span>
+                <h2 id="previousCollection">₹0.00</h2>
+            </div>
+            <div class="summary-card">
+                <span>Donations</span>
+                <h2 id="donationTotal">₹0.00</h2>
+            </div>
+            <div class="summary-card">
+                <span>Expenses</span>
+                <h2 id="expenseTotal">₹0.00</h2>
+            </div>
+            <div class="summary-card highlight">
+                <span>Available Balance</span>
+                <h2 id="availableBalance">₹0.00</h2>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Step 1: Financial Review</h2>
+
+            <div class="review-row">
+                <span id="membershipPendingLabel">Membership Pending</span>
+                <strong id="membershipPendingAmount">₹0.00</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Previous Year Pending</span>
+                <strong id="pendingAmount">₹0.00</strong>
+            </div>
+
+            <div class="review-row">
+                <span>Settlement Status</span>
+                <strong id="settlementStatus">Checking...</strong>
+            </div>
+
+            <p class="info-text">
+                All pending collections must be cleared before sharing
+                and final settlement.
+            </p>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="panel sharing-panel">
+
+            <h2>Step 2: Balance Splitter & Sharing Management</h2>
+
+            <p class="info-text">
+                Divide the available balance between Member Sharing
+                and Village Sharing. Enter the individual sharing details
+                under each category.
+            </p>
+
+            <div class="available-box">
+                <span>Available Balance for Sharing</span>
+                <h1 id="splitAvailableBalance">₹0.00</h1>
+            </div>
+
+            <!-- BALANCE SPLITTER -->
+            <h3 class="section-heading">Balance Amount Splitter</h3>
+
+            <div class="split-grid">
+
+                <div class="split-card member-split">
+                    <label for="memberAllocation">Member Sharing Allocation (₹)</label>
+                    <input type="number" id="memberAllocation"
+                           min="0" step="0.01" value="0">
+
+                    <p>Allocated for existing organisation members.</p>
+
+                    <strong id="memberAllocationDisplay">₹0.00</strong>
+                </div>
+
+                <div class="split-card village-split">
+                    <label for="villageAllocation">Village Sharing Allocation (₹)</label>
+                    <input type="number" id="villageAllocation"
+                           min="0" step="0.01" value="0">
+
+                    <p>Allocated for new village people.</p>
+
+                    <strong id="villageAllocationDisplay">₹0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="distribution-summary">
+                <div>
+                    <span>Available Balance</span>
+                    <strong id="splitBalance">₹0.00</strong>
+                </div>
+                <div>
+                    <span>Total Allocated</span>
+                    <strong id="totalAllocated">₹0.00</strong>
+                </div>
+                <div>
+                    <span>Unallocated Amount</span>
+                    <strong id="unallocatedAmount">₹0.00</strong>
+                </div>
+            </div>
+
+            <p id="splitValidation" class="validation-message"></p>
+
+            <hr>
+
+            <!-- MEMBER SHARING -->
+            <div class="sharing-category">
+
+                <h3>1. Member Sharing</h3>
+
+                <p class="info-text">
+                    Select existing members from the current membership list.
+                    Each selected member receives an equal share automatically.
+                    Member name and nominee can be edited.
+                </p>
+
+                <div class="count-box">
+                    <label for="memberCount">
+                        How many members should receive sharing?
+                    </label>
+
+                    <input type="number" id="memberCount"
+                           min="0" step="1" value="0">
+
+                    <span id="memberCountInfo">0 members selected</span>
+                </div>
+
+                <div class="count-box">
+                    <label for="memberInterest">
+                        Common interest for each member (₹)
+                    </label>
+
+                    <input type="number" id="memberInterest"
+                           min="0" step="0.01" value="0">
+
+                    <span>Same interest amount is applied to every member.</span>
+                </div>
+
+                <div id="memberSharingSlots" class="sharing-slots"></div>
+
+                <div class="category-total">
+                    <span>Member Allocation</span>
+                    <strong id="memberTarget">₹0.00</strong>
+
+                    <span>Member Sharing Total</span>
+                    <strong id="memberUsed">₹0.00</strong>
+
+                    <span>Remaining Member Allocation</span>
+                    <strong id="memberRemaining">₹0.00</strong>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- VILLAGE SHARING -->
+            <div class="sharing-category">
+
+                <h3>2. Village Sharing</h3>
+
+                <p class="info-text">
+                    Enter the number of villagers. The application generates
+                    the required entries and automatically divides the village
+                    allocation equally among them.
+                </p>
+
+                <div class="count-box">
+                    <label for="villageCount">
+                        How many village people should receive sharing?
+                    </label>
+
+                    <input type="number" id="villageCount"
+                           min="0" step="1" value="0">
+
+                    <span id="villageCountInfo">0 villagers added</span>
+                </div>
+
+                <div class="count-box">
+                    <label for="villageInterest">
+                        Common interest for each village person (₹)
+                    </label>
+
+                    <input type="number" id="villageInterest"
+                           min="0" step="0.01" value="0">
+
+                    <span>Same interest amount is applied to every village person.</span>
+                </div>
+
+                <div id="villageSharingSlots" class="sharing-slots"></div>
+
+                <div class="category-total">
+                    <span>Village Allocation</span>
+                    <strong id="villageTarget">₹0.00</strong>
+
+                    <span>Village Sharing Total</span>
+                    <strong id="villageUsed">₹0.00</strong>
+
+                    <span>Remaining Village Allocation</span>
+                    <strong id="villageRemaining">₹0.00</strong>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- ALL SHARING RECORDS -->
+            <h3 class="section-heading">Sharing Records</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Equal Share Amount</th>
+                            <th>Interest</th>
+                            <th>Total Payable</th>
+                            <th>Nominee</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sharingRecordsBody">
+                        <tr>
+                            <td colspan="8">No sharing records found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="distribution-summary">
+                <div>
+                    <span>Total Member Sharing</span>
+                    <strong id="memberRecordsTotal">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Village Sharing</span>
+                    <strong id="villageRecordsTotal">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Sharing Principal</span>
+                    <strong id="grandSharingTotal">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Interest</span>
+                    <strong id="interestRecordsTotal">₹0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total to Collect Next Year</span>
+                    <strong id="collectNextYearTotal">₹0.00</strong>
+                </div>
+            </div>
+
+            <p id="sharingValidation" class="validation-message"></p>
+
+            <button id="saveSettlementBtn" class="primary-btn" disabled>
+                Save Final Settlement
+            </button>
+
+            <div class="export-section">
+
+                <h3>Export Settlement Reports</h3>
+
+                <p class="info-text">
+                    Export all member and village sharing details
+                    into one Excel workbook or PDF report.
+                </p>
+
+                <div class="export-buttons">
+
+                    <button type="button" id="exportExcelBtn"
+                            class="excel-btn">
+                        <span>↓</span> Export Excel
+                    </button>
+
+                    <button type="button" id="exportPdfBtn"
+                            class="pdf-btn">
+                        <span>↓</span> Export PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="settlementMessage" class="message"></p>
+
+        </section>
+
+        <!-- STEP 3 -->
+
+        <section class="panel">
+
+            <h2 id="transferHeading">Step 3: Transfer to Next Year Team</h2>
+
+            <p id="handoverDescription" class="info-text">
+            <p class="info-text">
+                Transfer member details, team details and sharing records
+                to the next team. Original records will be preserved.
+            </p>
+            </p>
+
+            <div class="transfer-info">
+                <p><strong>From:</strong> <span id="handoverFromYear"></span> Team</p>
+                <p><strong>To:</strong> <span id="handoverToYear"></span> Team</p>
+                <p><strong>Member Details:</strong> Carried forward</p>
+                <p><strong>Membership Payments:</strong> Reset for new year</p>
+                <p><strong>Member Sharing:</strong> Converted to pending repayment</p>
+                <p><strong>Village Sharing:</strong> Converted to pending repayment</p>
+                <p><strong>Original Records:</strong> Preserved</p>
+            </div>
+
+            <p>
+                <label for="nextTeam"><strong>Team for next year:</strong></label>
+                <select id="nextTeam"></select>
+            </p>
+
+            <button id="transferBtn" class="success-btn" disabled>
+                Transfer to Next Year
+            </button>
+
+            <p id="transferMessage" class="message"></p>
+
+        </section>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/firebase-sync.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/team-banner.js"></script>
+    <script src="./handover.js"></script>
+    <script src="../js/handover-report.js"></script>
+
+
+</body>
+</html>

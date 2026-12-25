@@ -1,0 +1,317 @@
+﻿/* Orange and black theme: link this AFTER each page's own stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+:root {
+    color-scheme: dark;
+    --bg: #0d0d0f;
+    --surface: #17171a;
+    --surface2: #212126;
+    --line: #2e2e35;
+    --text: #f4f2ef;
+    --muted: #a9a5a0;
+    --orange: #ff7a00;
+    --orange2: #ff9a3c;
+    --primary: #ff7a00;
+    --primary-light: #2b1d0f;
+    --background: #0d0d0f;
+    --border: #2e2e35;
+    --maroon: #ff9a3c;
+    --maroon-dark: #ff7a00;
+    --ink: #f4f2ef;
+    --leaf: #35c27a;
+    --red: #ff6b5e;
+}
+
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: 'Outfit', Arial, sans-serif !important;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', Arial, sans-serif !important;
+    letter-spacing: -.01em;
+}
+
+h1, h2, h3, h4, label, strong:not(#settlementStatus), td {
+    color: var(--text) !important;
+}
+
+p, small, .info-text, .available-box span, .summary-card span, .summary-card p, .header-right label, .count-box span {
+    color: var(--muted) !important;
+}
+
+input, select, textarea, button {
+    font-family: inherit !important;
+}
+
+/* Header */
+.page-header, .top-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #000 45%, #2a1503 100%) !important;
+    border: 1px solid var(--line) !important;
+    border-bottom: 3px solid var(--orange) !important;
+    border-radius: 18px;
+    padding: 28px 32px !important;
+}
+
+.top-header {
+    border-radius: 0;
+}
+
+    .page-header::after, .top-header::after {
+        display: none !important;
+    }
+
+.back-btn, .back-btn:hover {
+    background: var(--orange) !important;
+    color: #111 !important;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+/* Surfaces */
+.summary-grid:has(> .summary-card) {
+    background: transparent !important;
+    border: 0 !important;
+    gap: 16px !important;
+}
+
+.summary-card, .content-card, .panel, .collection-card, .team-card, .split-card, .sharing-slot,
+.modal-content, .payment-modal-content {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 16px;
+}
+
+.summary-card {
+    border-top: 3px solid var(--orange) !important;
+}
+
+    .summary-card:hover, .team-card:hover {
+        border-color: var(--orange) !important;
+    }
+
+    .summary-card h2, .team-card h3, .available-box h1, .amount-big, .split-card strong, .slot-share strong,
+    .leader-role, .balance-row span, .balance-row strong {
+        color: var(--orange2) !important;
+    }
+
+.available-box, .count-box, .category-total, .transfer-info, .export-section, .slot-share,
+.distribution-summary div, .payment-summary div, #historySummary, .organisation-stats > div {
+    background: var(--surface2) !important;
+    border-color: var(--line) !important;
+    color: var(--text) !important;
+}
+
+    .payment-summary span, .payment-summary strong, .distribution-summary span, .category-total span,
+    .membership-dashboard-grid span, .card-heading, .section-heading p, .section-header p {
+        color: var(--muted) !important;
+    }
+
+.membership-dashboard-grid h3 {
+    color: var(--text) !important;
+}
+
+.membership-collected, .income {
+    color: var(--leaf) !important;
+}
+
+.membership-remaining {
+    color: var(--orange2) !important;
+}
+
+.expense {
+    color: var(--red) !important;
+}
+
+.card-icon {
+    background: var(--primary-light) !important;
+    color: var(--orange) !important;
+}
+
+.membership-progress, .team-progress {
+    background: var(--line) !important;
+}
+
+    .membership-progress div, .team-progress div {
+        background: var(--orange) !important;
+    }
+
+hr, .financial-list > div, .review-row {
+    border-color: var(--line) !important;
+}
+
+/* Tables */
+table, tbody tr {
+    background: transparent;
+}
+
+.table-container, .modern-table-wrapper {
+    border-color: var(--line) !important;
+}
+
+th, thead th, .modern-table thead th {
+    background: #000 !important;
+    color: var(--orange2) !important;
+}
+
+th, td {
+    border-color: var(--line) !important;
+}
+
+tbody tr:hover, tbody tr:hover td {
+    background: #261a10 !important;
+}
+
+/* Forms */
+input, select, textarea {
+    background: var(--surface2) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--line) !important;
+}
+
+    input:focus, select:focus, textarea:focus {
+        outline: 2px solid var(--orange) !important;
+        border-color: var(--orange) !important;
+    }
+
+::placeholder {
+    color: #7d7973 !important;
+}
+
+/* Buttons */
+button, .primary-btn, .payment-btn, .success-btn {
+    background: var(--orange) !important;
+    color: #111 !important;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+    button:hover:not(:disabled) {
+        filter: brightness(1.12);
+    }
+
+    button:disabled {
+        opacity: .45;
+    }
+
+.action-btn, .secondary-btn, .edit-btn, #clearDonationFilters {
+    background: var(--surface2) !important;
+    color: var(--orange2) !important;
+    border: 1px solid var(--line) !important;
+}
+
+    .action-btn[data-action="pay"], #exportMembersBtn, .export-btn, .excel-btn {
+        background: var(--orange) !important;
+        color: #111 !important;
+    }
+
+    .delete-btn, .pdf-btn, .action-btn[data-action*="delete"] {
+        background: #3a1714 !important;
+        color: #ff8f84 !important;
+    }
+
+.close-btn, .modal-close {
+    background: var(--surface2) !important;
+    color: var(--text) !important;
+}
+
+/* Windows */
+.modal-header {
+    background: #000 !important;
+    border-bottom: 3px solid var(--orange) !important;
+    padding: 20px 26px;
+    margin-top: 0;
+}
+
+.payment-modal-header h3 {
+    color: var(--orange2) !important;
+}
+
+#donationForm, .modal-content > form:not(#memberForm):not(#paymentForm) {
+    padding: 20px;
+}
+
+/* Status */
+.paid, .status-paid {
+    background: #103021 !important;
+    color: #5fe0a0 !important;
+}
+
+.partial, .status-partial {
+    background: #33270b !important;
+    color: #ffc94d !important;
+}
+
+.pending, .status-pending {
+    background: #3a1714 !important;
+    color: #ff8f84 !important;
+}
+
+/* Dashboard menu */
+.sidebar {
+    background: #000 !important;
+    border-right: 1px solid var(--line);
+}
+
+.brand-icon {
+    background: var(--orange) !important;
+    color: #111 !important;
+    box-shadow: none !important;
+}
+
+.brand span, .menu-title, .sidebar-footer small {
+    color: var(--muted) !important;
+}
+
+.menu-item {
+    color: #d8d4ce !important;
+}
+
+    .menu-item:hover {
+        background: var(--surface2) !important;
+    }
+
+    .menu-item.active {
+        background: var(--orange) !important;
+        color: #111 !important;
+        box-shadow: none !important;
+    }
+
+.year-badge {
+    background: var(--primary-light) !important;
+    color: var(--orange2) !important;
+}
+
+
+@media (min-width: 901px) {
+    body:has(.app-container) {
+        overflow: hidden;
+        margin: 0;
+    }
+
+    .app-container {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+        .app-container > .sidebar {
+            position: static;
+            flex-shrink: 0;
+            height: 100%;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+        }
+
+        .app-container > .main-content {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            overflow-y: auto;
+            margin-left: 0;
+        }
+}

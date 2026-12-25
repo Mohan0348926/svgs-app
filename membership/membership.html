@@ -1,0 +1,329 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Collection - 2027</title>
+    <link rel="stylesheet" href="membership.css">
+    <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+
+<div class="membership-container">
+
+    <header class="page-header">
+        <div>
+            <h1>Membership Collection</h1>
+            <p>Sri Vidya Gnapathi Yuvakara Sanga, Hosahalli - 2027</p>
+        </div>
+        <a href="../assets/index.html" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <!-- Summary -->
+    <section class="summary-grid">
+        <div class="summary-card">
+            <span>Total Members</span>
+            <h2 id="totalMembers">30</h2>
+        </div>
+        <div class="summary-card">
+            <span>Membership Fee</span>
+            <h2 id="membershipFee">₹2,000</h2>
+        </div>
+        <div class="summary-card">
+            <span>Total Collected</span>
+            <h2 id="totalCollected">₹0</h2>
+        </div>
+        <div class="summary-card">
+            <span>Remaining Amount</span>
+            <h2 id="totalRemaining">₹60,000</h2>
+        </div>
+    </section>
+
+    <!-- Team Management -->
+    <section class="content-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Team Management</h2>
+                <p>Manage five teams and their team leaders</p>
+            </div>
+
+            <button type="button" id="addTeamBtn">
+                + Create Team
+            </button>
+        </div>
+
+        <div id="teamCards" class="team-grid"></div>
+
+    </section>
+
+    <!-- Member Management -->
+    <section class="content-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Member Management</h2>
+                <p>Add, edit, assign and manage organisation members</p>
+            </div>
+
+            <button type="button" id="addMemberBtn">
+                + Add Member
+            </button>
+        </div>
+
+        <div class="member-filters">
+
+    <input type="text"
+           id="searchMember"
+           placeholder="Search member...">
+
+    <select id="teamFilter">
+        <option value="all">All Teams</option>
+    </select>
+
+    <button type="button"
+            id="exportMembersBtn"
+            class="action-btn">
+        Export Excel
+    </button>
+
+</div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Team</th>
+                        <th>Role</th>
+                        <th>Payable</th>
+                        <th>Collected</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="membershipTableBody"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Membership Settings -->
+    <section class="content-card">
+
+        <div class="section-header">
+            <div>
+                <h2>Membership Settings</h2>
+                <p>Configure annual membership fee</p>
+            </div>
+        </div>
+
+        <div class="settings-row">
+
+            <label for="feeInput">Annual Membership Fee</label>
+
+            <input type="number"
+                   id="feeInput"
+                   value="2000"
+                   min="0">
+
+            <button id="updateFeeBtn">
+                Update Fee
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- Add/Edit Member Modal -->
+
+<div class="modal" id="memberModal" hidden>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="memberModalTitle">Add Member</h2>
+                <p>Member information and team assignment</p>
+            </div>
+
+            <button type="button"
+                    class="close-btn"
+                    id="closeMemberModal">×</button>
+        </div>
+
+        <form id="memberForm">
+
+            <input type="hidden" id="editMemberId">
+
+            <div class="field full">
+                <label for="memberName">Member Name</label>
+                <input type="text" id="memberName"
+                       placeholder="Enter member name" required>
+            </div>
+
+            <div class="field">
+                <label for="memberPhone">Phone Number</label>
+                <input type="tel" id="memberPhone"
+                       placeholder="10-digit mobile number"
+                       pattern="[0-9]{10}" maxlength="10"
+                       title="Enter a 10-digit mobile number">
+            </div>
+
+            <div class="field">
+                <label for="memberEmail">Email</label>
+                <input type="email" id="memberEmail"
+                       placeholder="name@example.com">
+            </div>
+
+            <div class="field full">
+                <label for="memberAddress">Address</label>
+                <textarea id="memberAddress" rows="3"
+                          placeholder="Enter address"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="memberTeam">Select Team</label>
+                <select id="memberTeam" required></select>
+                <p id="teamCapacityInfo"></p>
+            </div>
+
+            <div class="field">
+                <label for="memberRole">Member Role</label>
+                <select id="memberRole">
+                    <option value="member">Regular Member</option>
+                    <option value="leader">Team Leader</option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-btn full">
+                Save Member
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Payment Modal -->
+
+<div class="modal" id="paymentModal" hidden>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Record Membership Payment</h2>
+                <p id="paymentMemberName"></p>
+            </div>
+
+            <button type="button"
+                    class="close-btn"
+                    id="closePaymentModal">×</button>
+        </div>
+
+        <form id="paymentForm">
+
+            <input type="hidden" id="selectedMemberId">
+
+            <label>Payment Amount</label>
+            <input type="number"
+                   id="paymentAmount"
+                   min="1"
+                   required>
+
+            <label>Payment Date</label>
+            <input type="date"
+                   id="paymentDate"
+                   required>
+
+            <label>Payment Mode</label>
+            <select id="paymentMode" required>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+            </select>
+
+            <label>Remarks</label>
+            <input type="text"
+                   id="paymentRemarks"
+                   placeholder="Optional remarks">
+
+            <button type="submit" class="primary-btn">
+                Save Payment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Payment History Modal -->
+
+<div class="modal" id="historyModal" hidden>
+
+    <div class="modal-content history-content">
+
+        <div class="modal-header">
+            <div>
+                <h2>Payment History</h2>
+                <p id="historyMemberName"></p>
+            </div>
+
+            <button type="button"
+                    class="close-btn"
+                    id="closeHistoryModal">×</button>
+        </div>
+
+        <div id="historySummary"></div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Mode</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTableBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Excel Export Library -->
+
+
+<!-- Membership JavaScript -->
+   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/firebase-sync.js"></script>
+<script src="../js/storage.js"></script>
+<script src="../js/team-banner.js"></script>
+<script src="membership.js"></script>
+<script src="membership-import.js"></script>
+
+</body>
+
+
+</html>
