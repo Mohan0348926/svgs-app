@@ -37,7 +37,7 @@
     const status = document.getElementById("status");
 
     firebase.auth().onAuthStateChanged(user => {
-        const admin = user?.email === "admin@sanga.example";
+        const admin = user?.email === "svgshoshalli@gmail.com";
         button.disabled = !admin;
         status.textContent = admin
             ? "Logged in as admin."
@@ -111,7 +111,7 @@
     document.getElementById("login").onclick = () => {
         const pin = document.getElementById("pin").value;
         firebase.auth()
-            .signInWithEmailAndPassword("admin@sanga.example", pin)
+            .signInWithEmailAndPassword("svgshoshalli@gmail.com", pin)
             .catch(error => alert("Login failed: " + error.message));
     };
 </script>
