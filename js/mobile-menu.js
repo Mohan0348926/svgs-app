@@ -43,6 +43,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
             .sv-scroll table { min-width: 800px; }
             .sv-scroll th, .sv-scroll td { white-space: nowrap; }
+
+            .sidebar .menu-item {
+    display: flex !important; align-items: center; gap: 12px;
+    justify-content: flex-start !important; font-size: 16px !important;
+}
+.sidebar .menu-item span { display: inline-block !important; font-size: 18px !important; }
+.sidebar .brand div, .sidebar .brand h2, .sidebar .brand span,
+.sidebar .menu-title, .sidebar-footer,
+.sidebar-footer span, .sidebar-footer small { display: block !important; }
+.sidebar .brand h2 { font-size: 17px !important; }
+.sidebar .brand span, .sidebar .menu-title,
+.sidebar-footer span, .sidebar-footer small { font-size: 12px !important; }
+
+.sidebar .sv-logout {
+    display: block !important; visibility: visible !important; opacity: 1 !important;
+    width: 100% !important; box-sizing: border-box; flex-shrink: 0;
+    margin: 12px 0 !important; padding: 12px !important;
+    background: #d32f2f !important; color: #fff !important;
+    font-size: 16px !important; border: 0; border-radius: 8px; text-align: center;
+}
         }
     `;
     document.head.appendChild(style);

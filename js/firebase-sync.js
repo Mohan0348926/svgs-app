@@ -326,7 +326,7 @@
         }
 
         item("🔑", "Change PIN", showChangePin);
-        item("⏻", "Logout (" + name + ")", logout);
+        item("←", "Logout (" + name + ")", logout);
         holder.appendChild(box);
     }
 
