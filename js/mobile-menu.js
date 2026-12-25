@@ -115,3 +115,28 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.append(backdrop, button);
     setOpen(false);
 });
+
+// Phones: close the keyboard when finished typing
+(() => {
+    const isTextBox = el => el instanceof HTMLElement && el.matches(
+        "textarea, input:not([type=button]):not([type=submit])" +
+        ":not([type=checkbox]):not([type=radio]):not([type=file])"
+    );
+
+    const close = () => {
+        if (isTextBox(document.activeElement)) document.activeElement.blur();
+    };
+
+    // Tap anywhere outside a box
+    document.addEventListener("touchend", event => {
+        if (!event.target.closest("input, textarea, select, label")) close();
+    }, { passive: true });
+
+    // Enter / Done key (a large text area keeps Enter for a new line)
+    document.addEventListener("keyup", event => {
+        if (event.key === "Enter" && event.target.tagName !== "TEXTAREA") close();
+    });
+
+    // After saving a form
+    document.addEventListener("submit", () => setTimeout(close), true);
+})();
