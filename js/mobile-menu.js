@@ -1,5 +1,16 @@
 ﻿// JavaScript source code
 document.addEventListener("DOMContentLoaded", () => {
+
+    const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14" fill="#ff7f11"/>
+    <text x="32" y="45" font-size="38" text-anchor="middle" fill="#111">ॐ</text>
+</svg>`;
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/svg+xml";
+    icon.href = "data:image/svg+xml," + encodeURIComponent(logo);
+    document.head.appendChild(icon);
+
     const style = document.createElement("style");
     style.textContent = `
         .sv-toggle, .sv-backdrop { display: none; }
