@@ -6,7 +6,7 @@
     function makeButton(text, onClick) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "primary-btn";
+        button.className = "primary-btn sv-admin";
         button.textContent = text;
         button.style.margin = "0 8px 0 0";
         button.addEventListener("click", onClick);

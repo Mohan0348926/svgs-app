@@ -1,4 +1,4 @@
-﻿// Firebase login and sync. All teams can view; admin and the responsible team can change
+﻿// Firebase login and sync. Only the admin can change; all team logins view only
 (() => {
     const DOMAIN = "@sanga.example";
     const ADMIN = "svgshoshalli@gmail.com";
@@ -30,15 +30,14 @@
     const isAdmin = () => auth.currentUser?.email === ADMIN;
     const allowed = () => isAdmin() || access.current === auth.currentUser?.email;
 
-    // Same rule as firestore.rules
-    function canWrite(key) {
-        if (isAdmin()) return true;
-        if (!allowed() || key.endsWith("_year_team")) return false;
-        const part = key.split("_")[1];
-        const y = /^\d+$/.test(part) ? Number(part) : 2027;
-        const me = auth.currentUser?.email;
-        return (access[y] === me && !access[y + 1]) || (!access[y] && access[y - 1] === me);
-    }
+    // A year is closed once it has been handed over to the next year
+    const isClosed = year =>
+        localStorage.getItem(`vinayaka_${year + 1}_handover`) !== null;
+    const yearOf = key => Number(key.split("_")[1]) || 2027;
+    const selectedYear = () => Number(localStorage.getItem(SELECTED)) || 2027;
+
+    // Same rule as firestore.rules: only the admin, and only in open years
+    const canWrite = key => isAdmin() && !isClosed(yearOf(key));
 
     // Save which team login may use the app
     async function saveAccess(year) {
@@ -104,7 +103,9 @@
             }
 
             if (!canWrite(key)) {
-                alert("Read only: you cannot make this change.");
+                alert(isAdmin()
+                    ? yearOf(key) + " is closed after handover. View only."
+                    : "Read only: you cannot make this change.");
                 location.reload();
                 throw new Error("Read only");
             }
@@ -198,7 +199,7 @@
                 // Admin: refresh access from the saved team choices
                 if (isAdmin()) {
                     enqueue(Object.keys(localStorage)
-                        .filter(k => /^vinayaka_\d+_year_team$/.test(k)).sort());
+                        .filter(k => /^vinayaka_\d+_year_team$/.test(k) && !isClosed(yearOf(k))).sort());
                     flush();
                 }
             }, fail);
@@ -218,6 +219,14 @@
     function addStyles() {
         const style = document.createElement("style");
         style.textContent = `
+.sv-view :is(#addMemberBtn,#addTeamBtn,#addDonationBtn,#pendingExcelFile,.sv-admin,
+  .edit-btn,.delete-btn,.payment-btn:not(:disabled),#saveSettlementBtn,#transferBtn,
+  .save-category-btn,.settings-row,p:has(>#nextTeam),
+  [data-action=pay],[data-action=edit],[data-action=delete],
+  [data-action=edit-team],[data-action=delete-team],
+  button[onclick*=pendingExcelFile]){display:none!important}
+.sv-view .sharing-panel :is(input,select),.sv-view .transfer-info~select{pointer-events:none;opacity:.6}
+.sv-view .content-card:has(#expenseForm) form{display:none!important}
 .sv-card{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(380px,90vw);
   padding:34px 30px;border-radius:24px;background:#17171a;border:1px solid #2e2e35;
   box-shadow:0 30px 80px #000a,0 0 60px #ff7a0026;text-align:center;animation:sv-rise .8s cubic-bezier(.2,.9,.3,1.2) both}
@@ -309,7 +318,13 @@
 
 
     // Sidebar on the dashboard; other pages have no sidebar, so use the header
-    function showLogout(email = auth.currentUser.email, canEdit = allowed()) {
+    function showLogout(email = auth.currentUser.email, canEdit = email === ADMIN) {
+        // Hides Add, Edit, Delete and Import for team logins
+        const markView = () => document.documentElement.classList.toggle(
+            "sv-view", !canEdit || isClosed(selectedYear()));
+        markView();
+        document.getElementById("financialYear")
+            ?.addEventListener("change", () => setTimeout(markView));
         document.querySelector(".sv-actions")?.remove();
         const sidebar = document.querySelector(".sidebar-menu");
         const holder = sidebar || document.querySelector(".page-header");
@@ -389,8 +404,7 @@
         // Show Change PIN and Logout at once, using the saved login
         const saved = session();
         if (saved) {
-            showLogout(saved.email,
-                saved.email === ADMIN || saved.access.current === saved.email);
+            showLogout(saved.email);
         }
         let started = false;
         auth.onAuthStateChanged(user => {
