@@ -11,6 +11,25 @@
                 visibility: hidden;
             }
     </style>
+    <style>
+        /* Space around the handover buttons */
+        p:has(> #nextTeam) {
+            margin-bottom: 18px;
+        }
+
+        #nextTeam {
+            margin-left: 8px;
+            padding: 6px 10px;
+        }
+
+        button:has(+ #transferBtn) {
+            margin: 0 14px 12px 0 !important;
+        }
+
+        #transferBtn {
+            margin: 0 0 12px 0 !important;
+        }
+    </style>
     <script>
         if (!localStorage.getItem("svgs_session")) {
             document.documentElement.classList.add("sv-wait");
